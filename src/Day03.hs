@@ -2,7 +2,6 @@ module Day03 (main) where
 
 import Util
 import qualified Data.Array.IArray as IA
-import Control.Applicative (liftA2)
 
 rockPairs input = filter (uncurry (/=)) $ liftA2 (,) pairs_ pairs_
   where
