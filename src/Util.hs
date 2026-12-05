@@ -37,6 +37,7 @@ module Util
     showAnimation,
     dijkstra,
     genericBfs,
+    floodFill,
     astar,
     swap,
     groupByn,
@@ -162,6 +163,19 @@ genericBfs goal neighs start = bfs (Set.fromList start) (Seq.fromList $ map (, 0
                     else (Set.insert neigh seen', queue' Seq.|> (neigh, dist + 1))
              in bfs newSeen newQueue
       _ -> Nothing
+
+floodFill :: Ord a => (a -> [a]) -> [a] -> [a]
+floodFill neighs start = bfs (Set.fromList start) (Seq.fromList start)
+  where
+    bfs seen queue = case queue of
+      (Seq.viewl -> cur Seq.:< rest) ->
+          let (newSeen, newQueue) = foldr g (seen, rest) (neighs cur)
+              g neigh (seen', queue') =
+                if Set.member neigh seen'
+                  then (seen', queue')
+                  else (Set.insert neigh seen', queue' Seq.|> neigh)
+            in bfs newSeen newQueue
+      _ -> Set.toList seen
 
 generateBlackAndWhiteImage :: String -> a -> Map (V2 Int) a -> (a -> PixelRGB8) -> IO ()
 generateBlackAndWhiteImage filename defaultValue mapa toColor = saveBmpImage filename image

@@ -1,6 +1,6 @@
 module Main where
 
-import qualified Day04 as Day
+import qualified Day05 as Day
 
 main :: IO ()
 main = Day.main
