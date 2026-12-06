@@ -16,6 +16,7 @@ library
       Day03
       Day04
       Day05
+      Day06
       Util
   other-modules:
       Paths_aoc2026
@@ -46,6 +47,7 @@ library
     , fixed-vector
     , gloss
     , hashable
+    , hmatrix
     , lens
     , linear
     , massiv
@@ -100,6 +102,7 @@ executable aoc2026
     , fixed-vector
     , gloss
     , hashable
+    , hmatrix
     , lens
     , linear
     , massiv

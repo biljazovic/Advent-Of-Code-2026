@@ -37,6 +37,7 @@ dependencies:
 # - glpk-hs
 - process
 - parallel
+- hmatrix
 
 ghc-options:
 - -Wall
